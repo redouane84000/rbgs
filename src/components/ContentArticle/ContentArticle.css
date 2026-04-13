@@ -1,0 +1,109 @@
+.content-article {
+  max-width: 44rem;
+}
+
+.content-article__head {
+  margin-bottom: 1.85rem;
+}
+
+.content-article__title {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.4vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: var(--text);
+}
+
+.content-article__lead {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: var(--text-muted);
+}
+
+.content-article--build-apprentissage {
+  max-width: min(52rem, 100%);
+}
+
+.content-article__themes-with-particles {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.content-article__themes-with-particles .content-article__blocks {
+  flex: 1;
+  min-width: 0;
+}
+
+.content-article__blocks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.content-block {
+  position: relative;
+  padding: 1.2rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    border-color var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out),
+    transform var(--duration) var(--ease-out);
+}
+
+.content-block:hover {
+  border-color: color-mix(in srgb, var(--section-accent, var(--electric)) 40%, var(--border-bright));
+  box-shadow: var(--shadow-float), var(--glow-combo);
+  transform: translateY(-3px) scale(1.005);
+}
+
+.content-block__title {
+  margin: 0 0 0.4rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.content-block__text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--text-muted);
+}
+
+.content-article__note {
+  margin: 2.1rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.content-article__note strong {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--text) 90%, var(--violet));
+}
+
+@media (min-width: 768px) {
+  .content-article__blocks {
+    gap: 1.15rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .content-article__themes-with-particles {
+    flex-direction: column;
+    align-items: center;
+  }
+}

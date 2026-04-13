@@ -1,0 +1,21 @@
+.build-themes-particles {
+  flex: 0 0 auto;
+}
+
+.build-themes-particles__canvas {
+  display: block;
+  width: 300px;
+  height: 300px;
+  max-width: 100%;
+  cursor: crosshair;
+  background: transparent;
+  border-radius: 0;
+  vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+  .build-themes-particles__canvas {
+    width: 200px;
+    height: 200px;
+  }
+}

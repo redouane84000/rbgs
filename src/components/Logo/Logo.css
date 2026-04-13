@@ -1,0 +1,143 @@
+.logo {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 0;
+}
+
+/* Halo derrière le logo : fond du site, pas un bloc noir */
+.logo::before {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 70% 65% at 50% 42%,
+    rgba(34, 211, 238, 0.1) 0%,
+    rgba(124, 58, 237, 0.06) 38%,
+    transparent 72%
+  );
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Le noir du PNG ≈ fond sombre : disparaît visuellement, le reste reste lisible */
+.logo__img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(240px, 72vw);
+  max-height: clamp(9rem, 28vw, 12.5rem);
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: lighten;
+  opacity: 0.98;
+  /* Adoucit le rectangle de l’image : fondu sur les bords */
+  -webkit-mask-image: radial-gradient(
+    ellipse 96% 98% at 50% 48%,
+    #000 0%,
+    #000 76%,
+    rgba(0, 0, 0, 0.55) 88%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 96% 98% at 50% 48%,
+    #000 0%,
+    #000 76%,
+    rgba(0, 0, 0, 0.55) 88%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  filter: drop-shadow(0 0 28px rgba(34, 211, 238, 0.12))
+    drop-shadow(0 0 48px rgba(167, 139, 250, 0.06)) saturate(1.05);
+  transition:
+    filter 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo:not(.logo--compact):hover .logo__img {
+  opacity: 1;
+  filter: drop-shadow(0 0 36px rgba(34, 211, 238, 0.16))
+    drop-shadow(0 0 56px rgba(167, 139, 250, 0.08)) saturate(1.06);
+  transform: scale(1.015);
+}
+
+/* Navbar : même recette que le logo hero (fusion + masque + halo), seules les tailles changent */
+.logo--compact::before {
+  inset: -18%;
+  opacity: 0.85;
+  background: radial-gradient(
+    ellipse 70% 65% at 50% 42%,
+    rgba(34, 211, 238, 0.1) 0%,
+    rgba(124, 58, 237, 0.06) 38%,
+    transparent 72%
+  );
+}
+
+.logo--compact .logo__img {
+  max-width: min(148px, 44vw);
+  max-height: 2.75rem;
+  opacity: 0.98;
+  -webkit-mask-image: radial-gradient(
+    ellipse 96% 98% at 50% 48%,
+    #000 0%,
+    #000 76%,
+    rgba(0, 0, 0, 0.55) 88%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 96% 98% at 50% 48%,
+    #000 0%,
+    #000 76%,
+    rgba(0, 0, 0, 0.55) 88%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 28px rgba(34, 211, 238, 0.12))
+    drop-shadow(0 0 48px rgba(167, 139, 250, 0.06)) saturate(1.05);
+}
+
+.logo--compact:hover .logo__img {
+  opacity: 1;
+  filter: drop-shadow(0 0 36px rgba(34, 211, 238, 0.16))
+    drop-shadow(0 0 56px rgba(167, 139, 250, 0.08)) saturate(1.06);
+  transform: scale(1.015);
+}
+
+@media (min-width: 768px) {
+  .logo__img {
+    max-width: min(260px, 52vw);
+    max-height: clamp(9.5rem, 22vw, 13rem);
+  }
+
+  .logo--compact .logo__img {
+    max-width: 156px;
+    max-height: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .logo__img {
+    max-width: 280px;
+    max-height: 13.5rem;
+  }
+
+  .logo--compact .logo__img {
+    max-width: 168px;
+    max-height: 3.1rem;
+  }
+}
+
+/* Si le navigateur ne gère pas le mode de fusion, éviter un rendu trop plat */
+@supports not (mix-blend-mode: lighten) {
+  .logo__img {
+    mix-blend-mode: normal;
+    opacity: 0.94;
+  }
+}

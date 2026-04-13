@@ -1,0 +1,306 @@
+.hero {
+  position: relative;
+  padding: 2.75rem 1rem 3.25rem;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 55% at 50% -5%, rgba(167, 139, 250, 0.14), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 80% 30%, rgba(34, 211, 238, 0.1), transparent 50%);
+  pointer-events: none;
+}
+
+.hero__glow {
+  position: absolute;
+  inset: -25% -20% auto;
+  height: 65%;
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 0%,
+    rgba(34, 211, 238, 0.18) 0%,
+    rgba(124, 58, 237, 0.08) 35%,
+    transparent 65%
+  );
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.hero__inner {
+  position: relative;
+  width: 100%;
+  max-width: min(44rem, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+/*
+ * Logo inchangé : centré comme avant (inline-block + text-align sur .hero__inner).
+ * Animation en absolu à gauche du bloc logo, sans élargir le flux centré.
+ */
+.hero__logo-slot {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto;
+  max-width: 100%;
+  line-height: 0;
+  background: transparent;
+  /* Pas de z-index : évite un contexte d’empilement qui casse mix-blend-mode sur le logo */
+  isolation: auto;
+}
+
+.hero__logo-slot .logo {
+  background: transparent;
+}
+
+.hero__kernel-abs {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  margin-right: 0.65rem;
+  width: 120px;
+  height: 120px;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+/* scale = taille_boîte / 480 (valeurs fixes, compat navigateurs) */
+.hero__kernel-abs .rbgs-kernel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 480px;
+  height: 480px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  transform: translate(-50%, -50%) scale(0.25);
+  transform-origin: center center;
+}
+
+@media (min-width: 400px) {
+  .hero__kernel-abs {
+    width: 150px;
+    height: 150px;
+    margin-right: 0.75rem;
+  }
+
+  .hero__kernel-abs .rbgs-kernel {
+    transform: translate(-50%, -50%) scale(0.3125);
+  }
+}
+
+@media (min-width: 640px) {
+  .hero__kernel-abs {
+    width: 180px;
+    height: 180px;
+    margin-right: 0.85rem;
+  }
+
+  .hero__kernel-abs .rbgs-kernel {
+    transform: translate(-50%, -50%) scale(0.375);
+  }
+}
+
+@media (min-width: 768px) {
+  .hero__kernel-abs {
+    width: 200px;
+    height: 200px;
+    margin-right: 1rem;
+  }
+
+  .hero__kernel-abs .rbgs-kernel {
+    transform: translate(-50%, -50%) scale(0.4167);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__kernel-abs {
+    width: 220px;
+    height: 220px;
+  }
+
+  .hero__kernel-abs .rbgs-kernel {
+    transform: translate(-50%, -50%) scale(0.4583);
+  }
+}
+
+/* Mobile / tablette étroite : noyau au-dessus du logo, centré, proche — desktop ≥769px inchangé */
+@media (max-width: 768px) {
+  .hero__logo-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    width: 100%;
+  }
+
+  .hero__kernel-abs {
+    position: relative;
+    order: -1;
+    right: auto;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 0 auto !important;
+    width: 180px;
+    height: 180px;
+    overflow: hidden;
+  }
+
+  .hero__kernel-abs .rbgs-kernel {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    max-width: none;
+    margin: 0 auto;
+    padding: 0 !important;
+    transform: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero__kernel-abs #rbgs-kernel,
+  .hero__kernel-abs .rbgs-kernel__canvas {
+    width: 180px !important;
+    height: 180px !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  .hero__kickers .hero__kicker {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .hero__kicker-line2 {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero__title {
+    font-size: min(28px, 7.5vw);
+    line-height: 1.08;
+  }
+
+  .hero__lead {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .hero__actions {
+    align-items: center;
+  }
+
+  .hero__actions .btn {
+    max-width: 280px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+}
+
+.hero__kickers {
+  margin: 1.35rem 0 0;
+}
+
+.hero__kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero__kicker-line2 {
+  margin: 8px auto 0;
+  max-width: 36rem;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  line-height: 1.45;
+  text-transform: none;
+  color: transparent;
+  background: linear-gradient(105deg, #7ec8f4 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hero__title {
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.85rem, 6vw, 2.85rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.hero__title-accent {
+  background: linear-gradient(
+    105deg,
+    #e0f2fe 0%,
+    var(--electric) 28%,
+    var(--violet) 58%,
+    color-mix(in srgb, var(--ruby) 85%, white) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 28px rgba(34, 211, 238, 0.25));
+}
+
+.hero__lead {
+  margin: 1.35rem 0 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.hero__actions {
+  margin-top: 2.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 3.25rem 1.5rem 3.75rem;
+  }
+
+  .hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: 3.75rem 4.25rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero {
+    padding-block: 4.5rem 5rem;
+  }
+}

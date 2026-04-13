@@ -1,0 +1,26 @@
+.not-found {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 3.5rem 1rem;
+  text-align: center;
+}
+
+.not-found__title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 9vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  background: linear-gradient(120deg, var(--text) 0%, var(--electric) 40%, var(--violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgba(34, 211, 238, 0.2));
+}
+
+.not-found__text {
+  margin: 0 0 1.75rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 0.98rem;
+}

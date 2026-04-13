@@ -1,0 +1,36 @@
+.section-layout {
+  --section-accent: var(--electric);
+}
+
+/* Même accent visuel pour toutes les sections (palette globale) */
+.section-layout.section--build,
+.section-layout.section--secure,
+.section-layout.section--grow {
+  --section-accent: var(--electric);
+}
+
+.section-layout__body {
+  max-width: var(--layout-max);
+  margin: 0 auto;
+  padding: 1.85rem 1rem 3rem;
+}
+
+@media (min-width: 768px) {
+  .section-layout__body {
+    padding-top: 2.1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-layout__body {
+    padding-inline: 1.5rem;
+    padding-bottom: 3.5rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .section-layout__body {
+    padding-inline: 2rem;
+    padding-bottom: 4rem;
+  }
+}
